@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Peta</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* FULLSCREEN POPUP */
+        .img-popup {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: .3s ease;
+            z-index: 9999;
+        }
+
+        .img-popup.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup-img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #00d4ff88;
+            animation: zoom .3s ease;
+        }
+
+        @keyframes zoom {
+            from { transform: scale(0.7); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="page-header">
+    <h1>Galeri Peta</h1>
+    <a href="index.html" class="back-btn">← Kembali</a>
+</header>
+
+<section class="gallery">
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="assets/peta1.png" alt="Peta 1" class="zoom-img">
+            <p>Pemetaan Ekosistem Mangrove Menggunakan Google Earth Engine</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta2.png" alt="Peta 2" class="zoom-img">
+            <p>Analisis Kekeruhan Air Menggunakan Google Earth Engine</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta3.png" alt="Peta 3" class="zoom-img">
+            <p>Analisis Lahan Terbangun Terdampak Bencana Tsunami</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta4.png" alt="Peta 4" class="zoom-img">
+            <p>Analisis Kerawanan Bencana Tsunami Skenario 10,4 meter</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta5.png" alt="Peta 5" class="zoom-img">
+            <p>Analisis Habitat Benting Menggunakan Google Earth Engine</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta6.png" alt="Peta 6" class="zoom-img">
+            <p>Analisis Kemiringan Lereng Sub DAS Tinalan Dengan ArcGIS Pro</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta7.png" alt="Peta 7" class="zoom-img">
+            <p>Otomatisasi Perwilayahan Sub DAS</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/peta8.png" alt="Peta 8" class="zoom-img">
+            <p>Analisis Potensi Penangkapan Ikan Pelagis Berdasarkan Suhu dan Tingkat Klorofil</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- POPUP -->
+<div class="img-popup" id="imgPopup">
+    <span class="close-btn" id="closePopup">×</span>
+    <img id="popupImage" class="popup-img">
+</div>
+
+<script>
+    const popup = document.getElementById("imgPopup");
+    const popupImg = document.getElementById("popupImage");
+    const closeBtn = document.getElementById("closePopup");
+
+    document.querySelectorAll(".zoom-img").forEach(img => {
+        img.addEventListener("click", () => {
+            popup.classList.add("show");
+            popupImg.src = img.src;
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        popup.classList.remove("show");
+    });
+
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) popup.classList.remove("show");
+    });
+</script>
+
+</body>
+</html>

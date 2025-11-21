@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #050505;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+#navbar {
+    width: 100%;
+    padding: 15px 40px;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#navbar a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: 0.3s;
+}
+
+#navbar a:hover {
+    color: #00d4ff;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.blur-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #00d4ff44, #00aaff11, transparent);
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+    from { transform: translate(-80px, -40px); }
+    to   { transform: translate(80px, 60px); }
+}
+
+.hero-content h1 {
+    font-size: 60px;
+}
+
+.hero-content span {
+    color: #00d4ff;
+}
+
+.hero-content h3 {
+    font-size: 24px;
+    margin-top: 10px;
+    min-height: 40px;
+}
+
+.hero-content .sub {
+    margin-top: 20px;
+    opacity: 0.7;
+}
+
+.btn {
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: #00d4ff;
+    color: #000;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* SECTIONS */
+.section {
+    padding: 120px 12%;
+    text-align: center;
+}
+
+/* FADE ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PROJECT CARDS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.card {
+    padding: 25px;
+    background: #1b1b1b;
+    border-radius: 15px;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: 0.3s ease;
+    text-align: left;
+}
+
+.card:hover {
+    border-color: #39eaff;
+    background: #242424;
+}
+
+.card-link {
+    text-decoration: none;
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #000;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   PAGE HEADER (UNTUK SEMUA HALAMAN PROJECT)
+   ============================================================ */
+.page-header {
+    padding: 25px 40px;
+    background: #080808;
+    border-bottom: 1px solid #222;
+    margin-top: 70px; /* agar tidak tertutup navbar */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.back-btn {
+    color: #00d4ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    color: white;
+}
+
+
+/* ============================================================
+   GALERI PETA + MOBILEGIS (KARENA KEDUANYA PAKAI GRID GAMBAR)
+   ============================================================ */
+.gallery {
+    padding: 60px 12%;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.gallery-item {
+    background: #141414;
+    border-radius: 16px;
+    padding: 15px;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+}
+
+.gallery-item img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    object-fit: cover;
+}
+
+.gallery-item p {
+    margin-top: 12px;
+    text-align: center;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   TAMBAHAN STYLE UNTUK MOBILE GIS AGAR TERLIHAT SEPERTI MOCKUP
+   ============================================================ */
+.mobile-mock img {
+    border-radius: 28px;
+    border: 2px solid #222;
+}
+
+
+/* ============================================================
+   WEBGIS PAGE (MAP SECTION)
+   ============================================================ */
+#map {
+    width: 100%;
+    height: 500px;
+    border-radius: 18px;
+    margin-top: 40px;
+    border: 2px solid #222;
+    box-shadow: 0 0 18px rgba(0, 200, 255, 0.12);
+}
+
+/* Custom popup theme */
+.leaflet-popup-content-wrapper {
+    background: #1b1b1b;
+    color: white;
+    border-radius: 10px;
+    border: 1px solid #00d4ff;
+}
+
+.leaflet-popup-tip {
+    background: #1b1b1b;
+}
+
+/* ====== WEBGIS PAGE ====== */
+.webgis-section {
+    width: 100%;
+    padding: 20px;
+}
+
+.iframe-container {
+    width: 100%;
+    height: 85vh;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ====== VIDEO SECTION ====== */
+.video-section {
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.video-section h2 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Untuk video lokal */
+.video-player {
+    width: 90%;
+    max-width: 900px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+.video-section {
+    text-align: center;
+    padding: 40px 12%;
+}
+
+.video-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    aspect-ratio: 16/9;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-section {
+    padding: 120px 12%;
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #00d4ff;
+}
+
+.contact-sub {
+    opacity: 0.75;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px 20px;
+    border-radius: 18px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform .3s, background .3s, border .3s;
+    cursor: pointer;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.contact-card:hover {
+    transform: translateY(-10px);
+    background: rgba(0, 212, 255, 0.15);
+    border-color: #00d4ff;
+}
+
+.contact-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.about-section {
+    display: flex;
+    justify-content: center;
+    padding: 70px 20px;
+}
+
+/* CARD GLASSMORPHISM & INTERAKTIF */
+.about-card {
+    width: 90%;
+    max-width: 650px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.08);        /* transparan */
+    backdrop-filter: blur(14px);                 /* efek blur */
+    -webkit-backdrop-filter: blur(14px);         /* Safari */
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efek hover */
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgb(0, 187, 255);
+}
+
+/* Teks putih agar jelas */
+.about-title,
+.about-desc {
+    color: #fff;
+}
+
+/* Animasi fade in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* (Opsional) Tempat animasi kucing nanti */
+.cat-animation {
+    position: absolute;
+    top: -60px;        /* kucing bersandar di atas card */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 90px;
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+/* Animasi mengambang */
+@keyframes catFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+
+
+
+/* KUCING ANIMASI DI ATAS CARD */
+.cat-anim {
+    position: absolute;
+    top: -60px;          /* disesuaikan agar pas dengan ukuran baru */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;         /* ukuran icon diperkecil */
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+/* Animasi mengambang */
+@keyframes catFloat {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
